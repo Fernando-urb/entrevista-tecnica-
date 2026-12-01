@@ -23,9 +23,12 @@ function App() {
     <main className="max-w-4xl mx-auto p-4 sm:p-6">
       <h1 className="text-3xl font-bold text-blue-600 mb-6">Poke Store</h1>
 
-      {/* NIVEL 2: Mostrar un texto de "Cargando..." si isLoading es true */}
+      {/* NIVEL 2 (React + Tailwind): Mostrar estado de carga si isLoading es true.
+          TAILWIND 1: Dale estilo con utilidades (ej: animate-pulse, texto atenuado, spinner o skeleton) */}
       <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {pokemons.map((pokemon) => (
+          /* TAILWIND 3: Si el Pokémon ya está en el carrito, dale feedback visual a la tarjeta
+             (ej: border-emerald-500, ring-2, o un badge indicando que ya fue agregado) */
           <article
             key={pokemon.id}
             className="flex flex-col bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow"
@@ -43,6 +46,8 @@ function App() {
               </p>
               <p className="text-xs text-gray-500 line-clamp-3 mb-4">{pokemon.description}</p>
             </div>
+            {/* TAILWIND 2: Si el carrito llegó al límite de 3 (o el botón está deshabilitado),
+                cambiá las clases dinámicamente con Tailwind (ej: bg-gray-200, text-gray-400, cursor-not-allowed) */}
             <button
               className="w-full py-2 px-4 rounded-lg font-semibold text-sm bg-blue-600 hover:bg-blue-700 text-white transition-colors shadow-sm"
               onClick={() => handleAddToCart(pokemon)}
