@@ -5,7 +5,7 @@
 ## Requisitos Previos
 
 - Tener instalado Node.js y `pnpm` (o `npm`).
-- Familiaridad con React (`useState`, `useEffect`).
+- Familiaridad con React (`useState`, `useEffect`) y Tailwind CSS.
 
 ## Modalidad
 

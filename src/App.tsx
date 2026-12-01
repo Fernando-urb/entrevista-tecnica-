@@ -2,67 +2,60 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 import { Pokemon } from './types';
 
-import 'nes.css/css/nes.min.css';
-
-
 function App() {
   const [pokemons, setPokemons] = useState<Pokemon[]>([]);
-  const [, setCart] = useState<Pokemon[]>([]);
-  const [isLoading] = useState(true);
+  const [cart, setCart] = useState<Pokemon[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     api.list().then((data) => {
       setPokemons(data);
-      // NIVEL 2: manejar el estado de carga aquí
+      // NIVEL 2: Deberías manejar el estado de carga aquí
     });
   }, []);
 
   const handleAddToCart = (pokemon: Pokemon) => {
-    // EXTRA: validar que no se agreguen más de 3 elementos
+    // EXTRA: Deberías validar que no se agreguen más de 3 elementos
     setCart((prev) => [...prev, pokemon]);
   };
 
   return (
-    <main className="poke-store">
-      <h1 className="nes-text is-primary">Poke Store</h1>
+    <main className="max-w-4xl mx-auto p-4 sm:p-6">
+      <h1 className="text-3xl font-bold text-blue-600 mb-6">Poke Store</h1>
 
-      {/* NIVEL 2: mostrar "Cargando..." mientras isLoading sea true */}
-      {isLoading ? (
-        <p className="nes-text">Cargando...</p>
-      ) : (
-        <section className="pokemon-grid">
-          {pokemons.map((pokemon) => (
-            <article
-              key={pokemon.id}
-              className="nes-container with-title"
+      {/* NIVEL 2: Mostrar un texto de "Cargando..." si isLoading es true */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {pokemons.map((pokemon) => (
+          <article
+            key={pokemon.id}
+            className="flex flex-col bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow"
+          >
+            <img
+              src={pokemon.image}
+              alt={pokemon.name}
+              className="w-full h-44 object-contain mb-3 bg-gray-50 rounded-lg p-2"
+            />
+            <div className="flex-1 flex flex-col">
+              <p className="text-lg font-bold text-gray-800 capitalize">{pokemon.name}</p>
+              <p className="text-sm font-semibold text-emerald-600 my-1">
+                {/* NIVEL 1: El precio debería mostrarse aquí al lado del nombre o en la tarjeta */}
+                $--
+              </p>
+              <p className="text-xs text-gray-500 line-clamp-3 mb-4">{pokemon.description}</p>
+            </div>
+            <button
+              className="w-full py-2 px-4 rounded-lg font-semibold text-sm bg-blue-600 hover:bg-blue-700 text-white transition-colors shadow-sm"
+              onClick={() => handleAddToCart(pokemon)}
             >
-              <img
-                src={pokemon.image}
-                alt={pokemon.name}
-                className="pokemon-image"
-              />
-              <div className="pokemon-details">
-                <p className="title pokemon-name">{pokemon.name}</p>
-                <p className="pokemon-price">
-                  {/* NIVEL 1: mostrar el precio de cada Pokémon */}
-                  <span className="nes-text is-success">$--</span>
-                </p>
-                <p className="pokemon-description">{pokemon.description}</p>
-              </div>
-              <button
-                className="nes-btn is-primary pokemon-button"
-                onClick={() => handleAddToCart(pokemon)}
-              >
-                Agregar
-              </button>
-            </article>
-          ))}
-        </section>
-      )}
+              Agregar
+            </button>
+          </article>
+        ))}
+      </section>
 
-      {/* NIVEL 3: mostrar la cantidad real de elementos en el carrito */}
-      <div className="cart-button">
-        <button className="nes-btn is-success">
+      {/* NIVEL 3: Mostrar la cantidad real de elementos en el carrito */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <button className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-5 rounded-full shadow-lg transition-transform active:scale-95">
           🛒 Carrito: ? / 3
         </button>
       </div>
